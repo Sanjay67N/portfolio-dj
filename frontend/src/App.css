@@ -1,0 +1,440 @@
+/* Root variables for theming */
+:root {
+  --primary-color: #007bff;
+  --secondary-color: #6c757d;
+  --text-color: #212529;
+  --bg-color: #ffffff;
+  --border-color: #dee2e6;
+  --card-bg: #ffffff;
+  --card-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+html[data-bs-theme="dark"] {
+  --primary-color: #0d6efd;
+  --secondary-color: #adb5bd;
+  --text-color: #e9ecef;
+  --bg-color: #212529;
+  --border-color: #495057;
+  --card-bg: #343a40;
+  --card-shadow: 0 0.5rem 1rem rgba(255, 255, 255, 0.1);
+}
+
+* {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow-x: hidden;
+}
+
+.App {
+  min-height: 100vh;
+  background-color: var(--bg-color);
+}
+
+/* ==================== ANIMATIONS ==================== */
+
+/* Fade In Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Slide Down Animation */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Slide Down with Delay */
+@keyframes slideDownDelay {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Fade In with Delay */
+@keyframes fadeInDelay {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Pulse Animation for badges */
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* Heart Beat Animation */
+@keyframes heartBeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.2);
+  }
+  50% {
+    transform: scale(1);
+  }
+  75% {
+    transform: scale(1.2);
+  }
+}
+
+/* Bounce Animation */
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* ==================== UTILITIES ==================== */
+
+.fade-in-animation {
+  animation: fadeIn 0.8s ease-in-out forwards;
+  opacity: 0;
+}
+
+.fade-in-delay {
+  animation: fadeInDelay 1s ease-in-out 0.3s forwards;
+  opacity: 0;
+}
+
+.slide-down {
+  animation: slideDown 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+.slide-down-delay {
+  animation: slideDownDelay 0.8s ease-out 0.3s forwards;
+  opacity: 0;
+}
+
+/* ==================== NAVBAR ==================== */
+
+.navbar-animated {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  background-color: var(--card-bg);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.navbar-animated .navbar-brand {
+  font-size: 1.5rem;
+  font-weight: bold;
+  animation: slideDown 0.6s ease-out;
+}
+
+.nav-link-hover {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.nav-link-hover::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: -100%;
+  width: 100%;
+  height: 2px;
+  background-color: var(--primary-color);
+  transition: left 0.3s ease;
+}
+
+.nav-link-hover:hover::after {
+  left: 0;
+}
+
+.theme-toggle {
+  border: 2px solid var(--primary-color);
+  background-color: transparent;
+  color: var(--text-color);
+  padding: 0.4rem 0.8rem;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.theme-toggle:hover {
+  transform: rotate(20deg) scale(1.1);
+  box-shadow: 0 0 10px rgba(0, 123, 255, 0.3);
+}
+
+/* ==================== HERO SECTION ==================== */
+
+.hero-section {
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--primary-color) 0%, rgba(13, 110, 253, 0.8) 100%);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.btn-group-animated .btn {
+  animation: bounce 1s ease-in-out infinite;
+}
+
+.btn-group-animated .btn:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+/* ==================== CARDS ==================== */
+
+.card-custom {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  overflow: hidden;
+}
+
+.card-hover:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.2);
+  border-color: var(--primary-color);
+}
+
+.card-hover {
+  cursor: pointer;
+}
+
+/* ==================== BADGES ==================== */
+
+.badge-animated {
+  display: inline-block;
+  transition: all 0.3s ease;
+  border-radius: 8px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.badge-animated:hover {
+  transform: scale(1.1) translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+}
+
+.badge-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* ==================== SECTION TITLES ==================== */
+
+.section-title {
+  position: relative;
+  padding-bottom: 1rem;
+  font-weight: 700;
+  font-size: 2rem;
+  animation: slideDown 0.6s ease-out;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary-color), transparent);
+  animation: slideDown 0.8s ease-out 0.2s forwards;
+  opacity: 0;
+}
+
+/* ==================== SEARCH INPUT ==================== */
+
+.search-input {
+  border-radius: 50px;
+  padding: 0.8rem 1.5rem;
+  border: 2px solid var(--border-color);
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.search-input:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+  background-color: var(--card-bg);
+  color: var(--text-color);
+}
+
+.search-input::placeholder {
+  color: var(--secondary-color);
+}
+
+/* ==================== BUTTONS ==================== */
+
+.btn-hover {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.btn-hover::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.2);
+  transition: left 0.3s ease;
+  z-index: -1;
+}
+
+.btn-hover:hover::before {
+  left: 100%;
+}
+
+.btn-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* ==================== FOOTER ==================== */
+
+.footer-animated {
+  background-color: var(--card-bg);
+  border-top: 2px solid var(--border-color);
+  position: relative;
+}
+
+.heart-animation {
+  display: inline-block;
+  animation: heartBeat 1.5s ease-in-out infinite;
+}
+
+/* ==================== LOADING SPINNER ==================== */
+
+.spinner-border {
+  color: var(--primary-color);
+}
+
+/* ==================== RESPONSIVE ==================== */
+
+@media (max-width: 768px) {
+  .hero-section {
+    min-height: 350px;
+  }
+
+  .display-3 {
+    font-size: 2.5rem;
+  }
+
+  .lead {
+    width: 100% !important;
+  }
+
+  .btn-group-animated {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .btn-group-animated .btn {
+    width: 100%;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+  }
+
+  .badge-group {
+    justify-content: center;
+  }
+}
+
+/* ==================== DARK MODE SPECIFIC ==================== */
+
+html[data-bs-theme="dark"] .card-custom {
+  box-shadow: 0 0.5rem 1rem rgba(255, 255, 255, 0.1);
+}
+
+html[data-bs-theme="dark"] .navbar-animated {
+  box-shadow: 0 2px 8px rgba(255, 255, 255, 0.1);
+}
+
+html[data-bs-theme="dark"] .hero-section {
+  background: linear-gradient(135deg, #0d6efd 0%, rgba(13, 110, 253, 0.6) 100%);
+}
+
+html[data-bs-theme="dark"] .btn-outline-primary {
+  border-color: #0d6efd;
+  color: #0d6efd;
+}
+
+html[data-bs-theme="dark"] .btn-outline-primary:hover {
+  background-color: #0d6efd;
+  border-color: #0d6efd;
+}
+
+/* ==================== ALERT STYLES ==================== */
+
+.alert {
+  border-radius: 12px;
+  border: none;
+  animation: slideDown 0.5s ease-out;
+}
+
+.alert-info {
+  background-color: rgba(13, 110, 253, 0.1);
+  color: var(--text-color);
+  border-left: 4px solid var(--primary-color);
+}
